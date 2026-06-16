@@ -1,7 +1,7 @@
 // backend/src/modules/binance/binance.service.ts
 // Handles Binance REST + WebSocket for Crypto trading
 
-import Binance, { OrderType } from 'binance-api-node'
+import Binance from 'binance-api-node'
 import type { CandleChartInterval_LT, NewOrderSpot } from 'binance-api-node'
 import { config } from '../../config'
 
@@ -81,7 +81,7 @@ export async function placeBinanceOrder(params: BinanceOrderParams) {
     case 'LIMIT':
       orderPayload = {
         ...baseOrder,
-        type: OrderType.LIMIT,
+        type: 'LIMIT' as any,
         price: params.price?.toString() ?? '',
         timeInForce: 'GTC',
       }
@@ -89,7 +89,7 @@ export async function placeBinanceOrder(params: BinanceOrderParams) {
     case 'STOP_LOSS_LIMIT':
       orderPayload = {
         ...baseOrder,
-        type: OrderType.STOP_LOSS_LIMIT,
+        type: 'STOP_LOSS_LIMIT' as any,
         price: params.price?.toString() ?? '',
         stopPrice: params.stopPrice?.toString() ?? '',
         timeInForce: 'GTC',
@@ -98,7 +98,7 @@ export async function placeBinanceOrder(params: BinanceOrderParams) {
     case 'TAKE_PROFIT_LIMIT':
       orderPayload = {
         ...baseOrder,
-        type: OrderType.TAKE_PROFIT_LIMIT,
+        type: 'TAKE_PROFIT_LIMIT' as any,
         price: params.price?.toString() ?? '',
         stopPrice: params.stopPrice?.toString() ?? '',
         timeInForce: 'GTC',
@@ -107,7 +107,7 @@ export async function placeBinanceOrder(params: BinanceOrderParams) {
     default:
       orderPayload = {
         ...baseOrder,
-        type: OrderType.MARKET,
+        type: 'MARKET' as any,
       }
   }
 

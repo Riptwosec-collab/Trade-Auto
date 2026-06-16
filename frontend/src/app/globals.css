@@ -9,14 +9,17 @@
 }
 
 :root {
-  --bg: #060D1A;
-  --card: #0F1C30;
-  --border: #1E2E4A;
+  --bg: #050711;
+  --card: #0B1020;
+  --card2: #111827;
+  --border: #22314D;
   --buy: #00E676;
   --sell: #FF4560;
-  --accent: #3D7BFF;
-  --txt: #E8F0FF;
-  --txt2: #7A8FA6;
+  --accent: #2DD4BF;
+  --accent2: #7C3AED;
+  --gold: #F5B841;
+  --txt: #F4F8FF;
+  --txt2: #8EA3BF;
 }
 
 body {
@@ -24,4 +27,103 @@ body {
   color: var(--txt);
   font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100vh;
+}
+
+button, input, select, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+.apex-shell {
+  background:
+    linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 18% 0%, rgba(45, 212, 191, 0.16), transparent 28%),
+    radial-gradient(circle at 78% 6%, rgba(245, 184, 65, 0.10), transparent 24%),
+    linear-gradient(135deg, #050711 0%, #070B17 42%, #101321 100%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
+}
+
+.apex-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+    rgba(10, 16, 31, 0.9);
+  border: 1px solid rgba(142, 163, 191, 0.18);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.apex-panel {
+  background:
+    linear-gradient(135deg, rgba(45, 212, 191, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018)),
+    rgba(7, 11, 23, 0.88);
+  border: 1px solid rgba(142, 163, 191, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 45px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.apex-input {
+  background: rgba(4, 8, 18, 0.84);
+  border: 1px solid rgba(142, 163, 191, 0.18);
+  color: var(--txt);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.apex-input:focus {
+  border-color: rgba(45, 212, 191, 0.68);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+}
+
+.apex-chip {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(142, 163, 191, 0.16);
+}
+
+.apex-primary {
+  background: linear-gradient(135deg, #2DD4BF 0%, #3B82F6 58%, #7C3AED 100%);
+  box-shadow: 0 14px 34px rgba(45, 212, 191, 0.19);
+}
+
+.apex-danger {
+  background: linear-gradient(135deg, #FB7185 0%, #EF4444 55%, #B91C1C 100%);
+  box-shadow: 0 14px 34px rgba(239, 68, 68, 0.20);
+}
+
+.apex-success {
+  background: linear-gradient(135deg, #34D399 0%, #22C55E 55%, #84CC16 100%);
+  box-shadow: 0 14px 34px rgba(34, 197, 94, 0.20);
+}
+
+.scanner-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanner-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.16), transparent);
+  transform: translateX(-100%);
+  animation: scan 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0%, 45% { transform: translateX(-100%); }
+  72%, 100% { transform: translateX(100%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }

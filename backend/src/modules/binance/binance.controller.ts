@@ -12,6 +12,7 @@ import {
   getBinanceOpenOrders,
 } from './binance.service'
 import { riskGuard } from '../../guards/risk.guard'
+import { getErrorMessage } from '../../utils/error'
 
 const router = Router()
 
@@ -21,7 +22,7 @@ router.get('/account', async (_req: Request, res: Response) => {
     const data = await getBinanceAccount()
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(500).json({ ok: false, error: e.message })
+    res.status(500).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -31,7 +32,7 @@ router.get('/ticker/:symbol', async (req: Request, res: Response) => {
     const data = await getBinanceTicker(req.params.symbol.toUpperCase())
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(500).json({ ok: false, error: e.message })
+    res.status(500).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -42,7 +43,7 @@ router.get('/candles/:symbol', async (req: Request, res: Response) => {
     const data = await getBinanceCandles(req.params.symbol.toUpperCase(), interval, parseInt(limit))
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(500).json({ ok: false, error: e.message })
+    res.status(500).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -52,7 +53,7 @@ router.get('/orderbook/:symbol', async (req: Request, res: Response) => {
     const data = await getBinanceOrderBook(req.params.symbol.toUpperCase())
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(500).json({ ok: false, error: e.message })
+    res.status(500).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -63,7 +64,7 @@ router.get('/orders/open', async (req: Request, res: Response) => {
     const data = await getBinanceOpenOrders(symbol)
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(500).json({ ok: false, error: e.message })
+    res.status(500).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -74,7 +75,7 @@ router.post('/order', riskGuard, async (req: Request, res: Response) => {
     const data = await placeBinanceOrder(req.body)
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(400).json({ ok: false, error: e.message })
+    res.status(400).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
@@ -87,7 +88,7 @@ router.delete('/order/:symbol/:orderId', async (req: Request, res: Response) => 
     )
     res.json({ ok: true, data })
   } catch (e: any) {
-    res.status(400).json({ ok: false, error: e.message })
+    res.status(400).json({ ok: false, error: getErrorMessage(e) })
   }
 })
 
